@@ -2,10 +2,7 @@ import itertools
 
 
 def solve(barcodes) -> int:
-    num_instructions = 0
-    for b in barcodes:
-        num_instructions += process_barcode(b)
-    return num_instructions
+    return sum(process_barcode(b)for b in barcodes)
 
 
 def process_barcode(b):
@@ -23,5 +20,5 @@ def process_chunks(chunks, j):
     for chunk in chunks:
         if j < len(chunk):
             positional_chars.add(chunk[j])
-    check = (len(positional_chars) == 1 or (len(positional_chars) == 2 and "?" in positional_chars))
-    return check
+    return len(positional_chars) == 1 or (len(positional_chars) == 2 and "?" in positional_chars)
+
