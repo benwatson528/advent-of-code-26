@@ -21,4 +21,3 @@ def process_chunks(chunks, j):
         if j < len(chunk):
             positional_chars.add(chunk[j])
     return len(positional_chars) == 1 or (len(positional_chars) == 2 and "?" in positional_chars)
-
