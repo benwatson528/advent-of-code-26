@@ -1,15 +1,22 @@
-def solve(buttons) -> int:
-    distinct_answers = set()
+def solve_p1(buttons) -> int:
+    distinct_answers = {0}
+    distinct_answers.update(process_command(b, s)
+                            for _ in range(3)
+                            for s in frozenset(distinct_answers)
+                            for b in buttons)
+    return sum(distinct_answers)
 
-    for c1 in buttons:
-        c1_display = process_command(c1, 0)
-        distinct_answers.add(c1_display)
-        for c2 in buttons:
-            c2_display = process_command(c2, c1_display)
-            distinct_answers.add(c2_display)
-            for c3 in buttons:
-                c3_display = process_command(c3, c2_display)
-                distinct_answers.add(c3_display)
+
+def solve_p2(buttons) -> int:
+    distinct_answers = set()
+    new_paths = {0}
+    while new_paths:
+        s = new_paths.pop()
+        for b in buttons:
+            display = process_command(b, s)
+            if display <= 9999 and display not in distinct_answers:
+                distinct_answers.add(display)
+                new_paths.add(display)
     return sum(distinct_answers)
 
 
