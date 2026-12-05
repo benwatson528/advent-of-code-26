@@ -1,24 +1,15 @@
-import math
-
-
-def solve(commands) -> int:
-    tried_combinations = dict()
+def solve(buttons) -> int:
     distinct_answers = set()
-    
-    for c1 in commands:
+
+    for c1 in buttons:
         c1_display = process_command(c1, 0)
         distinct_answers.add(c1_display)
-        tried_combinations[c1_display] = c1
-        for c2 in commands:
+        for c2 in buttons:
             c2_display = process_command(c2, c1_display)
             distinct_answers.add(c2_display)
-            tried_combinations[c2_display] = f"{c1} {c2}"
-            for c3 in commands:
+            for c3 in buttons:
                 c3_display = process_command(c3, c2_display)
                 distinct_answers.add(c3_display)
-                if f"{c1} {c2} {c3}" == "bksp oct *9":
-                    print("here")
-                tried_combinations[c3_display] = f"{c1} {c2} {c3}"
     return sum(distinct_answers)
 
 
