@@ -1,5 +1,5 @@
-def solve(known_coords, between, relative):
-    while "SHOVEL" not in known_coords:
+def solve(known_coords, between, relative, target):
+    while target not in known_coords:
         for name, (p1, p2) in between.items():
             if name not in known_coords and p1 in known_coords and p2 in known_coords:
                 p1x, p1y = known_coords[p1]
@@ -13,4 +13,4 @@ def solve(known_coords, between, relative):
                 known_coords[name] = p1x + dx, p1y + dy
                 break
 
-    return known_coords["SHOVEL"]
+    return known_coords[target]
