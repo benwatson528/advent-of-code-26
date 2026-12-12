@@ -1,9 +1,20 @@
 PRINT_TIMES = {"|": 2, "-": 3, "F": 5, "7": 7, "L": 11, "J": 13}
-MISSING_PIECES = {"UD": "|", "UL": "J", "UR": "L", "DL": "7", "DR": "F", "LR": "-"}
+MISSING_PIECES = {"UD": "|", "UL": "J", "UR": "L", "DL": "7", "DR": "F", "LR": "-",
+                  "DU": "|", "LU": "J", "RU": "L", "LD": "7", "RD": "F", "RL": "-"}
+# "if I'm looking up then I can connect to |F7"
+VALID_CONNECTORS = {"U": "|F7", "D": "|LJ", "L": "-FL", "R": "-7J"}
+DIRECTIONS = {"U": (0, -1), "D": (0, 1), "L": (-1, 0), "R": (1, 0)}
 
 
-def solve(traces) -> int:
-    print_grid(traces)
+def solve_p1(traces) -> int:
+    # print_grid(traces)
+    while True:
+        if not add_trace(traces):
+            return score(traces)
+
+
+def solve_p2(traces) -> int:
+    # print_grid(traces)
     while True:
         if not add_trace(traces):
             return score(traces)
@@ -12,49 +23,27 @@ def solve(traces) -> int:
 def add_trace(traces):
     for (x, y), t in traces.items():
         if t == ".":
-            # what if we just look at what sides it can connect to
-            # then we know which piece to put in
-            # e.g. if we know it can connect above and right we can place it
-
             adjacent = ""
-            maybe = ""
             blocked = ""
-            above = traces.get((x, y - 1), " ")
-            if above in "|F7":
-                adjacent += "U"
-            elif above == ".":
-                maybe += "U"
-            else:
-                blocked += "U"
 
-            down = traces.get((x, y - 1), " ")
-            if down in "|LJ":
-                adjacent += "D"
-            elif down == ".":
-                maybe += "D"
-            else:
-                blocked += "D"
-
-            left = traces.get((x - 1, y), " ")
-            if left in "-FL":
-                adjacent += "L"
-            elif left == ".":
-                maybe += "L"
-            else:
-                blocked += "L"
-
-            right = traces.get((x - 1, y), " ")
-            if right in "-7J":
-                adjacent += "R"
-            elif right == ".":
-                maybe += "R"
-            else:
-                blocked += "R"
+            for direction, (dx, dy) in DIRECTIONS.items():
+                connected = traces.get((x + dx, y + dy), " ")
+                if connected in VALID_CONNECTORS[direction]:
+                    adjacent += direction
+                elif connected != ".":
+                    blocked += direction
 
             if len(adjacent) == 2:
                 traces[(x, y)] = MISSING_PIECES[adjacent]
-                print(f"({x}, {y}) = {MISSING_PIECES[adjacent]}")
-                print_grid(traces)
+                # print(f"({x}, {y}) = {MISSING_PIECES[adjacent]}")
+                # print_grid(traces)
+                return True
+            elif len(blocked) == 2:
+                # we need to add the not blocked, not adjacent...
+                diff = "".join(set(list("UDLR")) - set(list(blocked)))
+                traces[(x, y)] = MISSING_PIECES[diff]
+                # print(f"({x}, {y}) = {MISSING_PIECES[diff]}")
+                # print_grid(traces)
                 return True
     return False
 
